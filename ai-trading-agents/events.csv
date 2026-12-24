@@ -1,0 +1,37 @@
+date,headline,llm_view,llm_reason
+2015-07-08,"Iron ore slumps to about $45 a tonne, its lowest in a decade, as China's stock market crashes",BEARISH,"Turmoil in China, the biggest buyer, signals weaker steel demand and more selling of iron ore."
+2015-11-05,"Dam bursts at Samarco iron ore mine in Brazil, owned by Vale and BHP",BULLISH,"Samarco's pellet output stops, so world supply shrinks a little, which tends to support prices."
+2015-12-08,Iron ore trades below $40 a tonne as a global supply glut deepens,BEARISH,"A deepening glut means more ore than buyers need, which keeps pushing prices down."
+2016-03-07,"Iron ore soars 19% in one day, its biggest jump on record, on hopes for Chinese growth",BULLISH,Fresh optimism about Chinese construction demand brings buyers back into the market.
+2016-04-21,Iron ore climbs to $70 as Chinese traders pile into steel futures,BULLISH,Strong buying of steel futures in China pulls iron ore demand and prices higher.
+2017-02-21,"Iron ore rises above $90, its highest since 2014, on strong Chinese steel demand",BULLISH,Strong steel demand in China means mills need more iron ore.
+2017-06-13,"Iron ore drops to around $54, its lowest since late 2016, as Chinese port stockpiles swell",BEARISH,"Full stockpiles at Chinese ports mean buyers can wait, so prices fall."
+2018-03-01,"US announces 25% tariffs on imported steel, raising fears of a global trade war",BEARISH,"A trade war could slow world growth and steel trade, which lowers iron ore demand."
+2018-07-06,US-China trade war begins as the first tariffs take effect,BEARISH,"Tariffs on China threaten its economy and factory output, so demand for iron ore may weaken."
+2019-01-25,"Vale dam collapses at Brumadinho in Brazil, killing workers and halting mine operations",BULLISH,"One of the world's largest producers losing output means less supply, which pushes prices up."
+2019-01-29,"Vale to shut its upstream dams, cutting about 40 million tonnes of iron ore output a year",BULLISH,"Forty million tonnes less supply a year is a big cut, which supports higher prices."
+2019-02-04,Brazilian court orders Vale to halt its giant Brucutu mine,BULLISH,Another large Vale mine stopping means even less supply reaching the market.
+2019-03-25,Cyclone Veronica forces closure of Port Hedland and Dampier iron ore ports in Australia,BULLISH,"Closed ports stop shipments from the Pilbara, tightening supply for a while."
+2019-07-02,"Iron ore tops $120 a tonne, a five-year high, as Brazilian supply stays tight",BULLISH,Tight supply from Brazil keeps buyers competing for cargoes.
+2019-08-01,US announces new tariffs on $300 billion of Chinese goods,BEARISH,A wider trade war threatens Chinese growth and therefore steel and iron ore demand.
+2020-01-23,China locks down the city of Wuhan to contain a new coronavirus,BEARISH,"Lockdowns stop factories and building sites, which cuts steel demand."
+2020-03-11,WHO declares COVID-19 a global pandemic,BEARISH,A global pandemic threatens a worldwide slowdown and lower demand for raw materials.
+2020-05-22,China unveils an infrastructure spending plan to revive its economy after COVID,BULLISH,"More roads, railways and buildings need more steel and therefore more iron ore."
+2020-12-21,"Iron ore rises above $160, its highest since 2011, on strong Chinese demand",BULLISH,Strong Chinese demand is outrunning supply and buyers are paying up.
+2021-05-12,Iron ore hits a record high above $230 a tonne,BULLISH,A record high shows demand is still beating supply and the uptrend is strong.
+2021-05-24,China vows to crack down on commodity speculation and hoarding,BEARISH,Government pressure on traders and hoarders usually cools prices quickly.
+2021-08-19,Iron ore slumps as China orders steel mills to cut output,BEARISH,Less steel being made means mills buy less iron ore.
+2021-09-20,Fears over Evergrande's debt crisis spark a global market sell-off,BEARISH,Trouble at China's biggest property developers threatens construction and steel demand.
+2021-12-09,Evergrande is declared in default by Fitch Ratings,BEARISH,A developer default confirms the property slump that drives steel demand.
+2022-02-24,"Russia invades Ukraine, a major exporter of iron ore and steel",BULLISH,"War can cut iron ore and steel exports from Ukraine and Russia, tightening supply."
+2022-03-28,Shanghai begins a citywide COVID lockdown,BEARISH,Locking down China's biggest city slows industry and steel demand.
+2022-07-14,Chinese homebuyers stop paying mortgages on unfinished apartments,BEARISH,A homebuyer revolt deepens the property crisis and means fewer new buildings.
+2022-11-11,China eases COVID rules and announces a rescue package for property developers,BULLISH,Reopening plus help for developers points to more construction and steel demand.
+2023-04-13,Cyclone Ilsa forces Port Hedland to halt iron ore shipments,BULLISH,A halt at the world's biggest iron ore port tightens supply for a few days.
+2023-08-08,"Country Garden misses bond payments, deepening China's property crisis",BEARISH,Another developer in trouble means even less new construction ahead.
+2023-08-17,Evergrande files for bankruptcy protection in New York,BEARISH,The bankruptcy filing confirms the property crisis is still not over.
+2024-01-29,Hong Kong court orders Evergrande to be liquidated,BEARISH,Winding up the biggest developer is a reminder that property demand stays weak.
+2024-09-24,China announces its biggest stimulus package since the pandemic,BULLISH,Big stimulus raises hopes for more building and higher steel demand.
+2024-10-25,Vale and BHP sign a $32 billion settlement over the 2015 Samarco dam disaster,NEUTRAL,A legal settlement about a past disaster does not change how much ore is mined or bought.
+2025-02-13,Cyclone Zelia forces Port Hedland to close,BULLISH,Closing the main export port interrupts supply from Australia for a while.
+2025-04-02,US announces sweeping new tariffs on imports from around the world,BEARISH,Worldwide tariffs threaten global growth and demand for steel and raw materials.

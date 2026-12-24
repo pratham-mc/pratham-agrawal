@@ -8,6 +8,11 @@ a boom and a slump, and to explain why.
 
 > No real money is ever used. Everything is a simulation on past data.
 
+**The three agents**
+1. **Buy and Hold** — buys on day one and never sells. The baseline everyone must beat.
+2. **Momentum** — buys when the 20-day average is above the 50-day average (trend up), sells when below.
+3. **Hybrid** — follows the trend too, but also checks the news mood, and holds when the two disagree.
+
 ---
 
 ## Where things are
@@ -25,49 +30,64 @@ ai-trading-agents/
 ├── indicators.py          ← Week 2: adds the 20-day and 50-day moving averages
 ├── charts.py              ← Week 2: draws price + moving average charts into charts/
 │
-├── agents.py              ← the trading robots: Buy and Hold (Week 3), Momentum (Week 4)
-├── backtest.py            ← Weeks 3–4: the backtester, the scoring, and the agents' race
+├── agents.py              ← the trading robots: Buy and Hold, Momentum, Hybrid
+├── backtest.py            ← the backtester, the scoring, and the tournament between the agents
+│
+├── events.csv             ← Week 5: 36 real market-moving iron ore headlines, 2015–2025
+├── sentiment.py           ← Weeks 5–6: scores the headlines; builds the daily news mood
 │
 ├── data/                  ← real price CSVs (filled when you run download_data.py)
 ├── charts/                ← saved chart images
-└── notes/                 ← written work: Domain Brief, Mom's comments, "no peeking" rule, Week 4 verdict
+├── results/               ← saved result tables (scores, trades, scored headlines)
+└── notes/                 ← written work, one file per week
 ```
 
 ## How to run it (on your own computer)
 
 1. Open the **`ai-trading-agents`** folder in VS Code (File → Open Folder). The scripts look for
-   `data/` and `charts/` next to them, so open this folder itself, not the folder above it.
-2. Open the terminal in VS Code (View → Terminal) and install the libraries once:
+   `data/`, `charts/` and `results/` next to them, so open this folder itself, not the folder above it.
+2. Open the terminal in VS Code (Terminal → New Terminal) and install the libraries once:
    ```bash
-   pip install -r requirements.txt
+   py -m pip install -r requirements.txt
    ```
 3. Run the scripts in this order:
    ```bash
-   python week1_practice.py
+   py download_data.py
    ```
    ```bash
-   python download_data.py
+   py charts.py
    ```
    ```bash
-   python charts.py
+   py sentiment.py
    ```
    ```bash
-   python backtest.py
+   py backtest.py
    ```
    ```bash
-   python backtest.py BHP
+   py backtest.py BHP
    ```
+
+`py` is Windows' shortcut to the normal Python. (On this laptop, `python` points to a different
+Python that belongs to another program, so use `py`.)
 
 `download_data.py` needs the internet. It only has to run once; after that the prices are saved in `data/`.
 
+**What each run makes**
+
+| Command | Prints | Saves |
+|---|---|---|
+| `py charts.py` | — | `charts/VALE_sma.png` … (price + moving averages) |
+| `py sentiment.py` | every headline with both scores, the disagreements, who called VALE's next move better | `results/events_scored.csv`, `results/disagreements.csv`, `charts/news_events_VALE.png` |
+| `py backtest.py` | the results table, how often the news mattered, the Momentum trades | `results/results_VALE.csv`, `results/trades_VALE.csv`, `charts/race_VALE.png`, `charts/tournament_VALE.png` |
+
 ---
 
-## Weeks 1–4 checklist
+## Checklist
 
 **Week 1 — Understand the market, set up tools**
 - [x] Interview Mom (about 90 min, record with permission)
 - [ ] Write it up → `notes/week1_domain_brief.md`
-- [ ] Install Python 3.11+, VS Code (+ Python extension), make a GitHub account
+- [x] Install Python, VS Code (+ Python extension)
 - [x] Project README (this page)
 - [x] `week1_practice.py` — run it and see a chart appear
 
@@ -84,8 +104,20 @@ ai-trading-agents/
 
 **Week 4 — The Momentum agent**
 - [x] `agents.py` with the Momentum agent
-- [ ] Run `python backtest.py` and `python backtest.py BHP` → `charts/race_VALE.png`, `charts/race_BHP.png` and the scores side by side
+- [x] Run `py backtest.py` and `py backtest.py BHP` → `charts/race_VALE.png`, `charts/race_BHP.png` and the scores
 - [ ] Find 3 Momentum trades on the Week 2 chart; write the five-sentence verdict → `notes/week4_verdict.md`
 - [ ] Ask Mom about trend-following → add her answer to `notes/week4_verdict.md`
+
+**Week 5 — Reading the news**
+- [x] `events.csv` — 36 real market-moving headlines, including every event the plan asks for
+- [x] `sentiment.py` — VADER scores and LLM views, saved to `results/events_scored.csv`
+- [x] The disagreement table and the draft finding → `notes/week5_sentiment_finding.md`
+- [ ] Run `py sentiment.py` and copy the "right on X of Y" lines into the notes
+- [ ] Check the headlines with Mom (questions at the end of the Week 5 notes)
+
+**Week 6 — The Hybrid agent**
+- [x] `build_news_signal` in `sentiment.py` and `hybrid_agent` in `agents.py`
+- [x] Three-way tournament in `backtest.py` → `charts/tournament_VALE.png`, `results/results_VALE.csv`
+- [ ] Run `py backtest.py`, paste the results table and finish the eight sentences → `notes/week6_tournament.md`
 
 The project rule: AI tools can help write code, but I must be able to explain every line I keep.
