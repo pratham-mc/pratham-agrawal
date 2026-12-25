@@ -1,6 +1,6 @@
 # Week 5: Reading the News — "General Sentiment Is Not Market Sentiment"
 
-> **Draft written with Claude.** The tables are real outputs of `sentiment.py`. The sentences are a
+> **Draft written with Claude.** The tables and numbers are real outputs of `sentiment.py`, run on the real 2015–2025 prices. The sentences are a
 > starting point: rewrite them in your own words before they go into the report, and make sure you
 > can explain every one.
 
@@ -72,14 +72,17 @@ price data: VALE's % change from the close *before* the news to the close five t
 | 2025-02-13 | Cyclone Zelia forces Port Hedland to close | +0.000 | NEUTRAL | BULLISH |
 | 2025-04-02 | US announces sweeping new tariffs on imports from around the world | +0.000 | NEUTRAL | BEARISH |
 
-**Who called VALE's next move better?** *(run `py sentiment.py` and copy the two lines it prints)*
+**Who called VALE's next move better?** (real prices, from `py sentiment.py`)
 
 ```
-VADER: right on __ of __ bullish/bearish calls
-LLM:   right on __ of __ bullish/bearish calls
+VADER: right on 9 of 17 bullish/bearish calls   (53%)
+LLM:   right on 20 of 35 bullish/bearish calls  (57%)
 ```
 
-Brumadinho row from the printed table — what VALE did in the next 5 trading days: `__________`
+Neither is much better than tossing a coin over five days. The LLM's best calls were the big
+"risk" events, all bearish and all right: the August 2019 tariffs (VALE fell 10.4%), the Wuhan
+lockdown (fell 11.0%), the pandemic declaration (fell 13.1%) and the April 2025 tariffs (fell 18.2%).
+Its worst calls were the disasters at Vale's own mines — see the twist below.
 
 ## 3. The finding: "General sentiment is not market sentiment"
 
@@ -101,11 +104,18 @@ bought, and called it neutral. So, to read the news like a trader, you need to a
 do to supply and demand?", not "does this sound happy or sad?".
 
 **One more twist worth writing about:** "bullish for iron ore" is not always "bullish for VALE
-shares". At Brumadinho the iron ore price rose, but Vale's own shares fell hard, because the
-disaster was Vale's own dam, with huge costs and lost output for Vale itself. The LLM was asked about
-the *iron ore price*, while our agents trade *VALE shares* — so a news signal can be right about the
-commodity and still be wrong for the company. Check this in the printed table: look at what VALE did
-after the three Brumadinho rows.
+shares". At Brumadinho the iron ore price rose, but Vale's own shares fell 16.3% in the next
+five trading days, because the disaster was Vale's own dam, with huge costs and lost output for Vale
+itself. The same happened every time the bad news was about Vale's own mines:
+
+| Date | Event | LLM view (iron ore) | VALE, next 5 trading days |
+|---|---|---|---|
+| 2015-11-05 | Samarco dam bursts | BULLISH | fell 11.4% |
+| 2019-01-25 | Brumadinho dam collapses | BULLISH | fell 16.3% |
+| 2019-02-04 | Court halts the Brucutu mine | BULLISH | fell 9.4% |
+
+The LLM was asked about the *iron ore price*, while our agents trade *VALE shares* — so a news
+signal can be right about the commodity and still be wrong for the company.
 
 ## 4. Honest limitations
 

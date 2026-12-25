@@ -1,8 +1,8 @@
 # Week 6: The Hybrid Agent — Trend Plus News
 
-> **Draft written with Claude.** The rules and explanations are ready. The numbers come from your
-> own run of `py backtest.py`; fill in the blanks (`__`), then rewrite the sentences in your own
-> words before they go into the report.
+> **Draft written with Claude.** The numbers are real outputs of `backtest.py`, run on the real
+> 2015–2025 prices (your own run of `py backtest.py` gives the same table). Rewrite the sentences in
+> your own words before they go into the report, and make sure you can explain every one.
 
 ## 1. How the Hybrid agent thinks (the design, in plain English)
 
@@ -31,46 +31,58 @@ It uses the LLM view, not VADER, because Week 5 showed VADER does not read marke
 The news mood only starts on the day of the event — never before it — so the Hybrid agent cannot
 peek at news from the future.
 
-## 3. The tournament results (VALE, full period)
+## 3. The tournament results (VALE, 31 March 2015 – 30 December 2025, 2,705 trading days)
 
-*Paste the table `py backtest.py` prints (also saved as `results/results_VALE.csv`):*
+From `results/results_VALE.csv`:
 
 | Agent | Final value | Total return % | Worst drawdown % | Number of trades |
 |---|---|---|---|---|
-| Buy and Hold | | | | |
-| Momentum | | | | |
-| Hybrid | | | | |
-
-*And the two lines it prints under the table:*
+| Buy and Hold | 495,474 | 395.5 | −75.1 | 1 |
+| Momentum | 522,125 | 422.1 | −53.9 | 55 |
+| **Hybrid** | **524,463** | **424.5** | **−53.7** | 55 |
 
 ```
-News was active on __ of __ trading days.
-On __ of those days the Hybrid agent answered differently from Momentum.
+News was active on 171 of 2705 trading days.
+On 48 of those days the Hybrid agent answered differently from Momentum.
 ```
 
 Chart: `charts/tournament_VALE.png`
 
+**The same tournament on the other three stocks** (`py backtest.py BHP`, `RIO`, `FMG_AX`):
+
+| Stock | Buy and Hold | Momentum | Hybrid | Winner |
+|---|---|---|---|---|
+| VALE | +395.5% | +422.1% | **+424.5%** | Hybrid, by a hair |
+| BHP | **+188.0%** | −10.3% | −13.8% | Buy and Hold |
+| RIO | **+326.9%** | +157.3% | +157.3% | Buy and Hold |
+| FMG_AX | **+2,953.9%** | +810.6% | +810.6% | Buy and Hold |
+
 ## 4. My analysis (eight sentences)
 
-*Draft — fill in the blanks from your table:*
+*Draft:*
 
-1. Over the full period on VALE, **__________** finished with the most money: __________ from the
-   starting 100,000, a total return of __%.
-2. The least scary agent to hold was **__________**, whose worst drawdown was __%, compared with
-   __% for Buy and Hold.
-3. The Hybrid agent finished with __________, which is (more / less / almost the same) than the
-   Momentum agent's __________.
-4. The main reason the two are so close is that the news was only active on __ of about __ trading
-   days, so on almost every other day the Hybrid agent simply copied Momentum.
-5. On the __ days when the news did change its answer, it made the agent wait instead of trading,
-   which (helped / hurt) because __________.
-6. Adding news therefore (helped / hurt / barely mattered), and my honest guess is that 36 events
-   are far too few to move the result much over ten years.
-7. There is also a deeper problem from Week 5: the news labels describe the iron ore price, but the
-   agent trades VALE shares, and at Brumadinho those two went in opposite directions.
-8. If the Hybrid agent does not win, that is still a useful result: a sensible idea can fail for
-   clear reasons, and the next step would be more news, labelled on the day it happened, and labels
-   about the company as well as the commodity.
+1. On VALE, the Hybrid agent finished with the most money: 524,463 from the starting 100,000, a
+   return of 424.5%, just ahead of Momentum (522,125) and Buy and Hold (495,474).
+2. The two trend-following agents were also far less scary to hold: their worst drawdown was about
+   −54%, against −75.1% for Buy and Hold, mainly because they sat in cash during the 2015–16 crash
+   while Buy and Hold fell to about 40,000.
+3. But the Hybrid agent beat Momentum by only 2,338, less than half a percent, with exactly the
+   same 55 trades, so on VALE the news barely changed anything.
+4. The reason is that the news was active on only 171 of 2,705 trading days (about 6%), and on all
+   the other days the Hybrid agent simply copied Momentum.
+5. Even on the 48 days when the news changed its answer, only 2 of them changed what it actually
+   did: on the rest it said "hold" instead of "buy" while it already owned the shares (or "hold"
+   instead of "sell" while already in cash), which does nothing — that is also why on RIO and
+   Fortescue the Hybrid and Momentum agents finished exactly level.
+6. Across all four stocks, adding news helped a little on VALE, hurt a little on BHP (−13.8%
+   against −10.3%) and made no difference on RIO and Fortescue, so my honest conclusion is that 36
+   events are far too few to matter over ten years.
+7. Week 5 also showed a deeper problem: the news labels describe the iron ore price, not VALE
+   shares, and after the three disasters at Vale's own mines the LLM said "bullish" while VALE fell
+   9–16% the following week.
+8. The biggest finding is not about news at all: trend-following beat the lazy Buy and Hold only on
+   VALE, where avoiding the 2015–16 crash mattered most, while on BHP, RIO and Fortescue simply
+   buying and holding won by a lot.
 
 ## 5. Honest limitations
 

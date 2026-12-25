@@ -105,19 +105,21 @@ Python that belongs to another program, so use `py`.)
 **Week 4 — The Momentum agent**
 - [x] `agents.py` with the Momentum agent
 - [x] Run `py backtest.py` and `py backtest.py BHP` → `charts/race_VALE.png`, `charts/race_BHP.png` and the scores
-- [ ] Find 3 Momentum trades on the Week 2 chart; write the five-sentence verdict → `notes/week4_verdict.md`
+- [x] Draft verdict with 3 real trades → `notes/week4_verdict_draft.md`
+- [ ] Rewrite it in your own words → `notes/week4_verdict.md`
 - [ ] Ask Mom about trend-following → add her answer to `notes/week4_verdict.md`
 
 **Week 5 — Reading the news**
 - [x] `events.csv` — 36 real market-moving headlines, including every event the plan asks for
 - [x] `sentiment.py` — VADER scores and LLM views, saved to `results/events_scored.csv`
-- [x] The disagreement table and the draft finding → `notes/week5_sentiment_finding.md`
-- [ ] Run `py sentiment.py` and copy the "right on X of Y" lines into the notes
+- [x] The disagreement table, real results and the draft finding → `notes/week5_sentiment_finding.md`
+- [ ] Rewrite the finding in your own words
 - [ ] Check the headlines with Mom (questions at the end of the Week 5 notes)
 
 **Week 6 — The Hybrid agent**
 - [x] `build_news_signal` in `sentiment.py` and `hybrid_agent` in `agents.py`
 - [x] Three-way tournament in `backtest.py` → `charts/tournament_VALE.png`, `results/results_VALE.csv`
-- [ ] Run `py backtest.py`, paste the results table and finish the eight sentences → `notes/week6_tournament.md`
+- [x] Real results table and draft eight-sentence analysis → `notes/week6_tournament.md`
+- [ ] Rewrite the analysis in your own words; ask Mom what she does when chart and news disagree
 
 The project rule: AI tools can help write code, but I must be able to explain every line I keep.
